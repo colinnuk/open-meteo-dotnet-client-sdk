@@ -27,7 +27,7 @@ public class RegionalModelCoverageHelperTests
     [DataRow(WeatherModelOptionsParameter.gem_hrdps_continental, 45.42f, -75.69f)]     // Ottawa, Canada
     [DataRow(WeatherModelOptionsParameter.gem_regional, 45.42f, -75.69f)]              // Ottawa, Canada
     [DataRow(WeatherModelOptionsParameter.italia_meteo_arpae_icon_2i, 41.90f, 12.50f)] // Rome, Italy
-    [DataRow(WeatherModelOptionsParameter.geosphere_arome_austria, 47.38f, 8.54f)]         // Zurich, Switzerland
+    [DataRow(WeatherModelOptionsParameter.geosphere_claef_austria, 48.21f, 16.37f)]  // Vienna, Austria
     public void IsLocationInModelCoverage_PointInsideCoverage_ReturnsTrue(
         WeatherModelOptionsParameter model, float latitude, float longitude)
     {
@@ -48,6 +48,7 @@ public class RegionalModelCoverageHelperTests
     [DataRow(WeatherModelOptionsParameter.meteofrance_arpege_europe, 35.69f, 139.69f)]  // Tokyo, Japan
     [DataRow(WeatherModelOptionsParameter.metno_nordic, 41.90f, 12.50f)]                // Rome, Italy
     [DataRow(WeatherModelOptionsParameter.jma_msm, 51.51f, -0.13f)]                     // London, UK
+    [DataRow(WeatherModelOptionsParameter.geosphere_claef_austria, 51.51f, -0.13f)]     // London, UK
     [DataRow(WeatherModelOptionsParameter.meteoswiss_icon_ch1, 52.52f, 13.41f)]         // Berlin, Germany
     [DataRow(WeatherModelOptionsParameter.meteoswiss_icon_ch2, 52.52f, 13.41f)]         // Berlin, Germany
     [DataRow(WeatherModelOptionsParameter.ukmo_uk_deterministic_2km, 40.71f, -74.01f)]  // New York, USA
