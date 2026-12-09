@@ -106,7 +106,6 @@ namespace OpenMeteo.Weather.Forecast.Options
         gfs_seamless,
         gfs_global,
         gfs_hrrr,
-        gfs_graphcast025,
         ncep_aigfs025,
         ncep_hgefs025_ensemble_mean,
         ncep_nbm_conus,

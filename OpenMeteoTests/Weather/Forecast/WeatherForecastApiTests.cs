@@ -198,7 +198,6 @@ namespace OpenMeteoTests.Weather.Forecast
         [DataRow(WeatherModelOptionsParameter.icon_d2, 51.5074, -0.1278)] // London
         [DataRow(WeatherModelOptionsParameter.gfs_seamless, 40.7128, -74.0060)] // New York
         [DataRow(WeatherModelOptionsParameter.gfs_global, 40.7128, -74.0060)] // New York
-        [DataRow(WeatherModelOptionsParameter.gfs_graphcast025, 52.52, 13.405)] // Berlin
         [DataRow(WeatherModelOptionsParameter.gem_global, 45.4215, -75.6997)] // Ottawa
         [DataRow(WeatherModelOptionsParameter.metno_nordic, 59.9139, 10.7522)] // Oslo
         [DataRow(WeatherModelOptionsParameter.jma_gsm, 35.6762, 139.6503)] // Tokyo
