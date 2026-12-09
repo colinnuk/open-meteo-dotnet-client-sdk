@@ -19,6 +19,16 @@ namespace OpenMeteoTests.Weather.Forecast
         }
 
         [TestMethod]
+        public void Build_DefaultConstructor_WithHrrrModel_Test()
+        {
+            var url = new WeatherForecastMetadataUrlBuilder()
+            .WithModel(WeatherModelOptionsParameter.gfs_hrrr)
+            .Build();
+            var expectedUrl = "https://api.open-meteo.com/data/ncep_hrrr_conus/static/meta.json";
+            Assert.AreEqual(expectedUrl, url);
+        }
+
+        [TestMethod]
         public void Build_CustomBaseUri_WithModel_Test()
         {
             var customUri = new Uri("https://custom.example.com");
