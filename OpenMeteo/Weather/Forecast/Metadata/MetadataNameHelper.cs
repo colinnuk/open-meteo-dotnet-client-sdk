@@ -19,7 +19,6 @@ internal static class MetadataNameHelper
         WeatherModelOptionsParameter.ukmo_uk_deterministic_2km => "ukmo_uk_deterministic_2km",
         WeatherModelOptionsParameter.ukmo_global_deterministic_10km => "ukmo_global_deterministic_10km",
         WeatherModelOptionsParameter.gfs_global => "ncep_gfs013",
-        WeatherModelOptionsParameter.gfs_graphcast025 => "ncep_gfs_graphcast025",
         WeatherModelOptionsParameter.gfs_hrrr => "ncep_hrrr_conus",
         WeatherModelOptionsParameter.ncep_aigfs025 => "ncep_aigfs025",
         WeatherModelOptionsParameter.ncep_hgefs025_ensemble_mean => "ncep_hgefs025_ensemble_mean",
