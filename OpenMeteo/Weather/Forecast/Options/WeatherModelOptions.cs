@@ -136,6 +136,6 @@ namespace OpenMeteo.Weather.Forecast.Options
         ukmo_uk_deterministic_2km,
         meteoswiss_icon_ch1,
         meteoswiss_icon_ch2,
-        geosphere_arome_austria
+        geosphere_claef_austria
     }
 }

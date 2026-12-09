@@ -26,7 +26,7 @@ internal static class RegionalModelPolygons
         [WeatherModelOptionsParameter.ncep_rrfs_north_america] = NcepRrfsNorthAmericaCoverage.ExteriorRing,
         [WeatherModelOptionsParameter.ncep_nbm_conus] = NcepNbmConusCoverage.ExteriorRing,
         [WeatherModelOptionsParameter.ukmo_uk_deterministic_2km] = UkmoUkDeterministic2kmCoverage.ExteriorRing,
-        [WeatherModelOptionsParameter.geosphere_arome_austria] = GeosphereAromeAustriaCoverage.ExteriorRing
+        [WeatherModelOptionsParameter.geosphere_claef_austria] = GeosphereClaefAustriaCoverage.ExteriorRing
     };
 
     internal static (double Longitude, double Latitude)[]? GetExteriorRing(WeatherModelOptionsParameter weatherModel)
