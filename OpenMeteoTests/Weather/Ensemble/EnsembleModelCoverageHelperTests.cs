@@ -55,6 +55,7 @@ public class EnsembleModelCoverageHelperTests
     [DataRow(EnsembleModelOptionsParameter.gem_global)]
     [DataRow(EnsembleModelOptionsParameter.ukmo_global_ensemble_20km)]
     [DataRow(EnsembleModelOptionsParameter.google_weathernext2_ensemble)]
+    [DataRow(EnsembleModelOptionsParameter.google_weathernext3_ensemble_mean)]
     public void IsLocationInModelCoverage_GlobalModel_ReturnsNull(EnsembleModelOptionsParameter model)
     {
         Assert.IsNull(_sut.IsLocationInModelCoverage(model, 51.51f, -0.13f));

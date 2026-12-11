@@ -26,6 +26,7 @@ public class EnsembleMetadataTests
     [DataRow(EnsembleModelOptionsParameter.meteoswiss_icon_ch2)]
     [DataRow(EnsembleModelOptionsParameter.ncep_aigefs025)]
     [DataRow(EnsembleModelOptionsParameter.google_weathernext2_ensemble)]
+    [DataRow(EnsembleModelOptionsParameter.google_weathernext3_ensemble_mean)]
     public async Task EnsembleMetadata_Async_Test(EnsembleModelOptionsParameter model)
     {
         OpenMeteoClient client = new();

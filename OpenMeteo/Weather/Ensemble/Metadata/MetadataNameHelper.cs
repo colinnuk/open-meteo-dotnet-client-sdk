@@ -24,6 +24,9 @@ internal static class MetadataNameHelper
         // Google WeatherNext2 Ensemble Model
         EnsembleModelOptionsParameter.google_weathernext2_ensemble => "google_weathernext2_ensemble",
 
+        // Google WeatherNext3 (ensemble mean only)
+        EnsembleModelOptionsParameter.google_weathernext3_ensemble_mean => "google_weathernext3_ensemble_mean",
+
         // ECMWF Ensemble Models
         EnsembleModelOptionsParameter.ecmwf_ifs025 => "ecmwf_ifs025_ensemble",
         EnsembleModelOptionsParameter.ecmwf_aifs025 => "ecmwf_aifs025_ensemble",
