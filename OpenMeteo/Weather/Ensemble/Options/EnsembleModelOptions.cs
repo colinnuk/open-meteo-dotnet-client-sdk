@@ -116,5 +116,10 @@ public enum EnsembleModelOptionsParameter
     meteoswiss_icon_ch2,
     ncep_aigefs025,
     ncep_rrfs_conus_ensemble,
-    google_weathernext2_ensemble, 
+    google_weathernext2_ensemble,
+    /// <summary>
+    /// Google WeatherNext 3. Open-Meteo publishes only the ensemble mean for this model, not individual members,
+    /// so each variable holds a single series under member 0.
+    /// </summary>
+    google_weathernext3_ensemble_mean,
 }

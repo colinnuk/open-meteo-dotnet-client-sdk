@@ -104,6 +104,8 @@ foreach (var ensemble in ensembles!)
     Console.WriteLine($"{ensemble.Model}: {ensemble.Hourly!.Temperature_2m!.Count} members");
 ```
 
+Google WeatherNext 3 (`google_weathernext3_ensemble_mean`) is published only as the ensemble mean, not as individual members. Each variable then holds one series, under member 0: `ensemble.Hourly!.Temperature_2m![0]`.
+
 ### Seasonal forecast
 The [Seasonal Forecast API](https://open-meteo.com/en/docs/seasonal-forecast-api) (ECMWF SEAS5 and EC46) forecasts up to 7 months ahead as hourly (6-hourly), daily, weekly and monthly data.
 

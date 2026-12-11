@@ -32,6 +32,7 @@ public class EnsembleApiIntegrationTests
     [DataRow(EnsembleModelOptionsParameter.ecmwf_ifs_europe_ensemble, 48.8566, 2.3522)] // Paris
     [DataRow(EnsembleModelOptionsParameter.ecmwf_aifs_europe_ensemble, 48.8566, 2.3522)] // Paris
     [DataRow(EnsembleModelOptionsParameter.google_weathernext2_ensemble, 51.5074, -0.1278)] // London
+    [DataRow(EnsembleModelOptionsParameter.google_weathernext3_ensemble_mean, 51.5074, -0.1278)] // London
     public async Task QueryEnsembleApiAsync_WithOptions_ReturnsEnsembleData(EnsembleModelOptionsParameter model, double lat, double lon)
     {
         var client = new OpenMeteoClient();
