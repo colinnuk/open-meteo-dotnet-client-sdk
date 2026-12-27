@@ -219,12 +219,6 @@ catch (OpenMeteoClientException ex)
 
 More usage examples are in the [tests](https://github.com/colinnuk/open-meteo-dotnet-client-sdk/tree/master/OpenMeteoTests).
 
-## 🗂️ Scripts
-
-| Script | Description |
-|--------|-------------|
-| [`Scripts/Generate-RegionalCoverageClasses.ps1`](Scripts/Generate-RegionalCoverageClasses.ps1) | Reads each `.geojson` boundary file under `OpenMeteo/Weather/Forecast/RegionalModelCoverage/` and regenerates the corresponding `*Coverage.cs` static C# class. Re-run this script and commit the output whenever a GeoJSON boundary file is added or updated. |
-
 ## 🤝 Contributing
 
 Contributions are welcome. Please read the [contributing guide](CONTRIBUTING.md) first, and make sure `dotnet test` passes before you open a pull request.
