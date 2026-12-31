@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json;
 
@@ -10,13 +11,14 @@ namespace OpenMeteo.Weather.Ensemble.ResponseModel.Conversion;
 /// </summary>
 internal static class EnsembleHourlyConverter
 {
-    public static EnsembleHourly? ToPublicModel(WeatherEnsembleHourlyDto? dto, string? timezone)
+    public static EnsembleHourly? ToPublicModel(WeatherEnsembleHourlyDto? dto, TimeSpan utcOffset)
     {
         if (dto == null) return null;
 
+        // The API sends local times without an offset, which DateTimeOffset.Parse would read as the machine's time zone
         var hourly = new EnsembleHourly
         {
-            Time = dto.Time?.Select(t => DateTimeOffset.Parse(t)).ToArray()
+            Time = dto.Time?.Select(t => new DateTimeOffset(DateTime.Parse(t, CultureInfo.InvariantCulture), utcOffset)).ToArray()
         };
 
         if (dto.AdditionalData == null || dto.AdditionalData.Count == 0)

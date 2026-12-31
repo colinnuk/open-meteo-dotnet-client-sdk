@@ -9,15 +9,15 @@ namespace OpenMeteo.Weather.Ensemble.ResponseModel.Conversion;
 
 internal static class WeatherEnsembleDailyConversion
 {
-    public static EnsembleDaily? ConvertDaily(VariablesWithTime? fbDaily, WeatherEnsembleOptions? ensembleOptions)
+    public static EnsembleDaily? ConvertDaily(VariablesWithTime? fbDaily, WeatherEnsembleOptions? ensembleOptions, TimeSpan utcOffset)
     {
         if (fbDaily == null) return null;
         if (ensembleOptions?.Daily == null || ensembleOptions.Daily.Count == 0) return null;
 
         var daily = new EnsembleDaily
         {
-            Time = WeatherConversionHelpers.BuildTimeStringArray(fbDaily)?
-                .Select(str => DateOnly.Parse(str)).ToArray()
+            Time = WeatherConversionHelpers.BuildTimeArray(fbDaily, utcOffset)?
+                .Select(time => DateOnly.FromDateTime(time.DateTime)).ToArray()
         };
 
         var floatMembers = new Dictionary<string, Dictionary<int, float?[]?>>();
