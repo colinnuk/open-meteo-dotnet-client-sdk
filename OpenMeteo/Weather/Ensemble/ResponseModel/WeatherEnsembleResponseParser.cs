@@ -130,6 +130,7 @@ public class WeatherEnsembleResponseParser(JsonSerializerOptions jsonSerializerO
 
     private static WeatherEnsemble ConvertFromFlatBuffers(openmeteo_sdk.WeatherApiResponse fbResponse, WeatherEnsembleOptions? options, EnsembleModelOptionsParameter? model)
     {
+        var utcOffset = TimeSpan.FromSeconds(fbResponse.UtcOffsetSeconds);
         return new WeatherEnsemble
         {
             Model = model,
@@ -140,9 +141,9 @@ public class WeatherEnsembleResponseParser(JsonSerializerOptions jsonSerializerO
             UtcOffset = fbResponse.UtcOffsetSeconds,
             Timezone = string.IsNullOrEmpty(fbResponse.Timezone) ? options?.Timezone : fbResponse.Timezone,
             TimezoneAbbreviation = string.IsNullOrEmpty(fbResponse.TimezoneAbbreviation) ? options?.Timezone : fbResponse.TimezoneAbbreviation,
-            Hourly = WeatherEnsembleHourlyConversion.ConvertHourly(fbResponse.Hourly, options),
+            Hourly = WeatherEnsembleHourlyConversion.ConvertHourly(fbResponse.Hourly, options, utcOffset),
             HourlyUnits = WeatherEnsembleHourlyUnitsConversion.ConvertHourlyUnits(fbResponse.Hourly, options),
-            Daily = WeatherEnsembleDailyConversion.ConvertDaily(fbResponse.Daily, options),
+            Daily = WeatherEnsembleDailyConversion.ConvertDaily(fbResponse.Daily, options, utcOffset),
             DailyUnits = WeatherEnsembleDailyUnitsConversion.ConvertDailyUnits(fbResponse.Daily, options)
         };
     }
@@ -159,7 +160,7 @@ public class WeatherEnsembleResponseParser(JsonSerializerOptions jsonSerializerO
             UtcOffset = dto.UtcOffset,
             Timezone = dto.Timezone,
             TimezoneAbbreviation = dto.TimezoneAbbreviation,
-            Hourly = EnsembleHourlyConverter.ToPublicModel(dto.Hourly, options?.Timezone),
+            Hourly = EnsembleHourlyConverter.ToPublicModel(dto.Hourly, TimeSpan.FromSeconds(dto.UtcOffset)),
             HourlyUnits = dto.HourlyUnits,
             Daily = EnsembleDailyConverter.ToPublicModel(dto.Daily),
             DailyUnits = dto.DailyUnits

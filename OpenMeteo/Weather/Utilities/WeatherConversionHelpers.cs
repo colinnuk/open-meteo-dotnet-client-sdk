@@ -31,20 +31,16 @@ internal static class WeatherConversionHelpers
         return result;
     }
 
-    public static string[]? BuildTimeStringArray(VariablesWithTime? variablesWithTime)
+    public static DateTimeOffset[]? BuildTimeArray(VariablesWithTime? variablesWithTime, TimeSpan utcOffset)
     {
         if (variablesWithTime == null || variablesWithTime.Value.Time <= 0)
             return null;
         int timeCount = GetTimeCount(variablesWithTime);
-        var result = new string[timeCount];
+        var result = new DateTimeOffset[timeCount];
         for (int i = 0; i < timeCount; i++)
         {
             var unixTime = variablesWithTime.Value.Time + (i * variablesWithTime.Value.Interval);
-            var dateTime = DateTimeOffset.FromUnixTimeSeconds(unixTime);
-            // Format based on interval - hourly vs daily
-            result[i] = variablesWithTime.Value.Interval >= 86400
-                ? dateTime.ToString("yyyy-MM-dd")
-                : dateTime.ToString("yyyy-MM-ddTHH:mm");
+            result[i] = DateTimeOffset.FromUnixTimeSeconds(unixTime).ToOffset(utcOffset);
         }
         return result;
     }
